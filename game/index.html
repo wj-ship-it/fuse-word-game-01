@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FUSE — the compound-word forge</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div id="app">
+    <button id="btn-mute" class="mute" type="button">Sound: on</button>
+
+    <section id="screen-start" class="screen">
+      <p class="eyebrow">A WORD GAME ABOUT MAKING WORDS</p>
+      <h1>FUSE</h1>
+      <p class="tagline">Two tiles. One real word. The clue is your blueprint.</p>
+      <div class="howto">
+        <h2>How to play</h2>
+        <ol>
+          <li><b>Read the clue.</b> It describes one compound word — a word made of two smaller words.</li>
+          <li><b>Pick two tiles</b> from the tray. Click them, or press 1–8. They land on the anvil and fuse at once.</li>
+          <li><b>Forge the word</b> and score: longer words pay more, leftover seconds pay more, a first-try forge pays +20 and grows your combo. A wrong fusion costs one spark — three sparks a round, 30 seconds a round.</li>
+        </ol>
+        <p class="twist">The twist: you never guess a word. You <b>build</b> it. The forge knows 60 words — every fusion must be a real one.</p>
+        <p class="controls">Controls: click tiles or press 1–8 · Backspace clears the anvil · M mutes · 10 rounds a game</p>
+      </div>
+      <button id="btn-start" class="big" type="button">START FORGING</button>
+      <p class="fine">60 words in the forge · 10 rounds · 3 sparks a round · No account, no network, just you and the anvil.</p>
+    </section>
+
+    <section id="screen-play" class="screen" hidden>
+      <header class="topbar">
+        <span id="hud-round">Round 1/10</span>
+        <span id="hud-score">Score 0</span>
+        <span id="hud-combo"></span>
+        <span id="hud-sparks">⚡⚡⚡</span>
+        <span id="hud-time">30s</span>
+      </header>
+      <div id="timerbar"><div id="timerfill"></div></div>
+      <p id="clue" class="clue"></p>
+      <div id="anvil" class="anvil">
+        <div id="slot-0" class="slot"></div>
+        <div class="plus">+</div>
+        <div id="slot-1" class="slot"></div>
+        <p class="anvil-label">THE ANVIL — two tiles fuse here</p>
+      </div>
+      <div id="tray" class="tray"></div>
+      <p id="feedback" class="feedback"></p>
+      <button id="btn-next" class="big" type="button" hidden>Next round →</button>
+    </section>
+
+    <section id="screen-end" class="screen" hidden>
+      <p class="eyebrow">THE FORGE COOLS</p>
+      <h1 id="end-score">0</h1>
+      <p class="tagline">points</p>
+      <div class="stats">
+        <div><b id="stat-forged">0/10</b><span>words forged</span></div>
+        <div><b id="stat-combo">×0</b><span>best combo</span></div>
+        <div><b id="stat-accuracy">0%</b><span>first-try forges</span></div>
+      </div>
+      <div id="end-words" class="wordchips"></div>
+      <p id="end-missed" class="missed"></p>
+      <button id="btn-again" class="big" type="button">PLAY AGAIN</button>
+    </section>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
