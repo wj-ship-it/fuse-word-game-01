@@ -1,0 +1,291 @@
+/* style.css — the forge's look: warm dark iron, amber fire, cream letters.
+   Everything is sized to read at a glance when a screenshot is shrunk:
+   the clue is large, the tiles are large, the feedback is large. */
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: #171310 radial-gradient(ellipse at 50% 0%, #2b2118 0%, #171310 60%);
+  color: #f6ead3;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+#app {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+.screen { text-align: center; }
+
+.eyebrow {
+  margin: 6px 0 0;
+  letter-spacing: 0.28em;
+  font-size: 14px;
+  font-weight: 700;
+  color: #c99a4b;
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-size: 96px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: #f2b544;
+  text-shadow: 0 4px 0 #7a4d12, 0 8px 24px rgba(242, 181, 68, 0.35);
+}
+
+.tagline {
+  margin: 10px 0 22px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.howto {
+  margin: 0 auto 22px;
+  max-width: 760px;
+  text-align: left;
+  background: #241d17;
+  border: 2px solid #4a3a26;
+  border-radius: 16px;
+  padding: 18px 26px;
+}
+
+.howto h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #f2b544;
+}
+
+.howto ol {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.howto li { margin: 6px 0; }
+
+.howto .twist {
+  margin: 14px 0 6px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.howto .controls {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: #cbb894;
+}
+
+.big {
+  display: inline-block;
+  margin: 6px 0;
+  padding: 16px 44px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #241708;
+  background: #f2b544;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #7a4d12;
+}
+
+.big:hover { background: #ffc95e; }
+.big:active { transform: translateY(3px); box-shadow: 0 3px 0 #7a4d12; }
+
+.fine {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: #a89880;
+}
+
+.mute {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: #f6ead3;
+  background: transparent;
+  border: 1px solid #4a3a26;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 120px;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+#hud-combo { color: #f2b544; }
+#hud-sparks { letter-spacing: 0.1em; }
+
+#timerbar {
+  height: 10px;
+  background: #2e251b;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+#timerfill {
+  height: 100%;
+  width: 100%;
+  background: #f2b544;
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+
+.clue {
+  margin: 0 0 18px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.anvil {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 auto 20px;
+  max-width: 640px;
+  padding: 20px 20px 34px;
+  background: #241d17;
+  border: 2px solid #4a3a26;
+  border-radius: 16px;
+}
+
+.slot {
+  width: 180px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f6ead3;
+  background: #171310;
+  border: 2px dashed #6b5636;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.slot.filled {
+  background: #f2b544;
+  color: #241708;
+  border-style: solid;
+  border-color: #f2b544;
+}
+
+.plus { font-size: 40px; font-weight: 800; color: #c99a4b; }
+
+.anvil-label {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: #a89880;
+}
+
+.tray {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto 18px;
+}
+
+.tile {
+  position: relative;
+  padding: 20px 8px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #241708;
+  background: #f6ead3;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b39b72;
+}
+
+.tile:hover:not(:disabled) { background: #ffe9bd; transform: translateY(-2px); }
+.tile:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #b39b72; }
+
+.tile.on-anvil {
+  background: #f2b544;
+  box-shadow: 0 4px 0 #7a4d12;
+}
+
+.tile:disabled { cursor: default; opacity: 0.55; }
+
+.tile .key {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a744e;
+}
+
+.feedback {
+  min-height: 34px;
+  margin: 0 0 14px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.feedback.forged { color: #7bc96f; }
+.feedback.wrong { color: #e56b5d; }
+.feedback.reveal { color: #f2b544; }
+.feedback.info { color: #cbb894; }
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin: 18px 0;
+}
+
+.stats div { display: flex; flex-direction: column; }
+.stats b { font-size: 40px; color: #f2b544; }
+.stats span { font-size: 16px; color: #cbb894; }
+
+.wordchips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 680px;
+  margin: 0 auto 14px;
+}
+
+.chip {
+  padding: 8px 16px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #241708;
+  background: #f6ead3;
+  border-radius: 999px;
+}
+
+.missed { font-size: 18px; color: #cbb894; }
